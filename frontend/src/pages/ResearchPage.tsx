@@ -1,25 +1,4 @@
-import ResearchCard from "@/components/app/ResearchCard";
-
-const research = [
-    {
-        title: "Malware Reverse Engineering",
-        description:
-            "Investigating PE structure, imports, sections, and runtime behavior.",
-        tags: ["PE", "Windows", "Rust"],
-    },
-    {
-        title: "Windows Internals",
-        description:
-            "Loader, memory management, object manager, and process architecture.",
-        tags: ["Kernel", "Win32", "Memory"],
-    },
-    {
-        title: "Rust Architecture",
-        description:
-            "Domain-driven design for modular desktop and backend applications.",
-        tags: ["Rust", "DDD", "SQLite"],
-    },
-];
+import ResearchList from "@/components/research/ResearchList";
 
 export default function ResearchPage() {
     return (
@@ -30,18 +9,12 @@ export default function ResearchPage() {
                 </h1>
 
                 <p className="mt-2 text-zinc-500">
-                    Organize engineering research, notes, and investigations.
+                    Organize engineering research,
+                    notes, and investigations.
                 </p>
             </div>
 
-            <div className="space-y-4">
-                {research.map((item) => (
-                    <ResearchCard
-                        key={item.title}
-                        {...item}
-                    />
-                ))}
-            </div>
+            <ResearchList />
         </div>
     );
 }
