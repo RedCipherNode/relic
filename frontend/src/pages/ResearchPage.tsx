@@ -1,44 +1,47 @@
-import { Card, CardContent } from "@/components/ui/card";
+import ResearchCard from "@/components/app/ResearchCard";
+
+const research = [
+    {
+        title: "Malware Reverse Engineering",
+        description:
+            "Investigating PE structure, imports, sections, and runtime behavior.",
+        tags: ["PE", "Windows", "Rust"],
+    },
+    {
+        title: "Windows Internals",
+        description:
+            "Loader, memory management, object manager, and process architecture.",
+        tags: ["Kernel", "Win32", "Memory"],
+    },
+    {
+        title: "Rust Architecture",
+        description:
+            "Domain-driven design for modular desktop and backend applications.",
+        tags: ["Rust", "DDD", "SQLite"],
+    },
+];
 
 export default function ResearchPage() {
-  return (
-    <div className="grid gap-4">
-      <Card>
-        <CardContent className="py-6">
-          <h3 className="text-lg font-semibold">
-            Malware Reverse Engineering
-          </h3>
+    return (
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-3xl font-bold tracking-tight">
+                    Research
+                </h1>
 
-          <p className="mt-2 text-sm text-zinc-500">
-            Investigating PE structure, imports, sections, and
-            runtime behavior.
-          </p>
-        </CardContent>
-      </Card>
+                <p className="mt-2 text-zinc-500">
+                    Organize engineering research, notes, and investigations.
+                </p>
+            </div>
 
-      <Card>
-        <CardContent className="py-6">
-          <h3 className="text-lg font-semibold">
-            Windows Internals
-          </h3>
-
-          <p className="mt-2 text-sm text-zinc-500">
-            Loader, memory management, processes, and object manager.
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardContent className="py-6">
-          <h3 className="text-lg font-semibold">
-            Rust Architecture
-          </h3>
-
-          <p className="mt-2 text-sm text-zinc-500">
-            Domain-driven design and modular application architecture.
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-  );
+            <div className="space-y-4">
+                {research.map((item) => (
+                    <ResearchCard
+                        key={item.title}
+                        {...item}
+                    />
+                ))}
+            </div>
+        </div>
+    );
 }
